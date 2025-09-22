@@ -1,0 +1,84 @@
+/* Main container */
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background 0.5s, color 0.5s;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Card styling */
+.weather-card {
+  max-width: 500px;
+  width: 100%;
+  background: #fff;
+  border-radius: 15px;
+  transition: transform 0.3s ease, background 0.5s;
+}
+
+.weather-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Weather result */
+.weather-result {
+  border-radius: 12px;
+  background: #f8f9fa;
+}
+
+/* History list */
+.history-list {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background-color: #007bff;
+  border-radius: 10px;
+}
+
+/* 🌙 Dark Mode */
+.dark-mode {
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: #f5f5f5;
+}
+
+.dark-mode .weather-card {
+  background: #1e293b;
+  color: #f5f5f5;
+}
+
+.dark-mode .weather-result {
+  background: #334155;
+  color: #f5f5f5;
+}
+
+.dark-mode .list-group-item {
+  background: #334155;
+  color: #f5f5f5;
+}
+
+.dark-mode .btn-primary {
+  background: #2563eb;
+  border: none;
+}
+
+.dark-mode .btn-danger, .dark-mode .btn-outline-danger {
+  background: #dc2626;
+  border: none;
+}
+
+.dark-mode .btn-secondary {
+  background: #64748b;
+  border: none;
+  color: #f5f5f5;
+}
