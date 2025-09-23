@@ -5,50 +5,58 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
-  transition: background 0.5s ease-in-out, color 0.5s ease-in-out;
+  padding: 40px; /* increased padding */
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.5s ease-in-out, color 0.5s ease-in-out;
 }
 
 /* Card styling */
 .weather-card {
-  max-width: 500px;
+  max-width: 650px; /* increased size */
   width: 100%;
   background: #fff;
-  border-radius: 15px;
-  transition: transform 0.3s ease, background 0.5s, box-shadow 0.3s ease;
+  border-radius: 25px; /* more rounded */
+  padding: 35px;
+  transition: box-shadow 0.3s ease, background 0.3s ease;
   animation: fadeIn 0.8s ease-in-out;
+  will-change: box-shadow;
 }
 
+/* Hover effect */
 .weather-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2); /* no translateY */
 }
 
 /* Weather result card */
 .weather-result {
-  border-radius: 12px;
-  background: #f8f9fa;
-  transition: all 0.5s ease;
-  animation: slideIn 0.7s ease-in-out;
+  border-radius: 20px;
+  padding: 25px;
+  transition: box-shadow 0.3s ease;
+  will-change: box-shadow;
+}
+
+.weather-result:hover {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
 }
 
 /* History list */
 .history-list {
-  max-height: 250px;
+  max-height: 300px; /* taller for more stability */
   overflow-y: auto;
-  margin-top: 15px;
-  border-radius: 10px;
-  animation: fadeIn 1s ease;
+  margin-top: 20px;
+  border-radius: 15px;
+  padding: 0;
+  list-style: none;
 }
 
 .history-list li {
-  transition: background 0.3s ease, transform 0.2s ease;
+  padding: 12px 15px;
+  transition: background 0.2s ease;
 }
 
 .history-list li:hover {
-  background: rgba(0, 123, 255, 0.1);
-  transform: scale(1.02);
+  background: rgba(0, 123, 255, 0.08);
+  transform: none; /* removed scale */
 }
 
 /* Buttons */
@@ -57,8 +65,8 @@ button {
 }
 
 button:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
+  transform: scale(1.03); /* subtle scale */
+  opacity: 0.95;
 }
 
 /* 🌙 Dark Mode */
@@ -99,13 +107,18 @@ button:hover {
   color: #f5f5f5;
 }
 
-/* 🔄 Animations */
+/* Scrollbar */
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 3px;
+}
+
+/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(15px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateX(-20px); }
-  to { opacity: 1; transform: translateX(0); }
 }
