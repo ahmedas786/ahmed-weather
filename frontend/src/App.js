@@ -15,7 +15,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/history');
+      const res = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/history`);
       setHistory(res.data);
     } catch (err) {
       console.error(err);
@@ -25,7 +25,7 @@ function App() {
   const getWeather = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.get(`http://localhost:5000/api/weather/${city}`);
+      const res = await axios.get(`${process.env.REACT_APP_BACKEND_URL}/api/weather/${city}`);
       setWeather(res.data);
       setCity('');
       fetchHistory();
@@ -36,7 +36,7 @@ function App() {
 
   const deleteHistoryItem = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/history/${id}`);
+      await axios.delete(`${process.env.REACT_APP_BACKEND_URL}/api/history/${id}`);
       fetchHistory();
     } catch (err) {
       console.error(err);
@@ -46,7 +46,7 @@ function App() {
   const clearHistory = async () => {
     if (window.confirm("Are you sure you want to clear all history?")) {
       try {
-        await axios.delete('http://localhost:5000/api/history');
+        await axios.delete(`${process.env.REACT_APP_BACKEND_URL}/api/history`);
         setHistory([]);
       } catch (err) {
         console.error(err);
